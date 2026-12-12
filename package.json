@@ -1,0 +1,18 @@
+{
+  "name": "resume-filter-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Resume ATS Filtering Web App — React TypeScript (browser PDF processing) + Python FastAPI (Gemini AI & file storage)",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names \"CLIENT,SERVER\" --prefix-colors \"cyan,green\" \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "server/.venv/bin/uvicorn app.main:app --app-dir server --reload --reload-dir server/app --host 0.0.0.0 --port 8000",
+    "build": "npm --prefix client run build",
+    "typecheck": "npm --prefix client run typecheck",
+    "setup:client": "npm --prefix client install",
+    "setup:server": "python3 -m venv server/.venv && server/.venv/bin/pip install -r server/requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
